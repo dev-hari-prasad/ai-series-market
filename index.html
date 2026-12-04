@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>AI series: market and competitors</title>
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>
+  (function(){
+    var t = localStorage.getItem('theme') || 'dark';
+    if (sessionStorage.getItem('unlocked') !== '1') document.documentElement.classList.add('locked');
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  :root{
+    --bg:#f6f5f1; --ink:#161616; --body:#2b2b2a; --muted:#6b6a66; --faint:#a3a29d;
+    --rule:#e3e1da; --card:#fbfaf7; --accent:#d9772a;
+    --s1:#161616; --s2:#8a8984; --s3:#cfcdc6; --neg:#b4472c;
+  }
+  [data-theme="dark"]{
+    --bg:#121211; --ink:#ecebe6; --body:#cfcec8; --muted:#94938d; --faint:#666560;
+    --rule:#2a2a27; --card:#181816; --accent:#ec9a52;
+    --s1:#ecebe6; --s2:#7c7b76; --s3:#3a3936; --neg:#e07a5f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-family:"Inter",system-ui,sans-serif;font-feature-settings:"cv11","ss01","tnum";-webkit-font-smoothing:antialiased}
+  body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;transition:background .2s,color .2s}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 32px 96px}
+
+  /* top bar */
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:80px}
+  .mark{font-size:13px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .mark i{font-size:16px;color:var(--ink)}
+  .controls{display:flex;gap:10px;align-items:center}
+  .seg{display:flex;border:1px solid var(--rule);border-radius:7px;padding:3px;background:var(--card)}
+  .seg button{font:inherit;font-size:13px;font-weight:500;color:var(--muted);background:none;border:0;border-radius:5px;padding:6px 12px;cursor:pointer;display:flex;align-items:center;gap:7px}
+  .seg button i{font-size:15px}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .seg button:not([aria-pressed="true"]):hover{color:var(--ink)}
+  .icon-btn{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:7px;background:var(--card);color:var(--ink);cursor:pointer;font-size:17px}
+  .icon-btn:hover{border-color:var(--muted)}
+  [data-theme="dark"] .ph-moon{display:none}
+  [data-theme="light"] .ph-sun{display:none}
+
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--ink)}
+  h1{font-size:34px;font-weight:500;letter-spacing:-0.025em;line-height:1.15}
+  h1 span{color:var(--muted);font-weight:400}
+  .meta{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.6;white-space:nowrap}
+  section{padding:44px 0;border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:0}
+  .label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+  .label i{font-size:15px;color:var(--ink)}
+  .lead{font-size:17px;max-width:660px;color:var(--body)}
+  .lead b{font-weight:500;color:var(--ink)}
+
+  .funnel{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);background:var(--card);margin-top:26px}
+  .funnel > div{padding:22px 22px 20px;border-right:1px solid var(--rule)}
+  .funnel > div:last-child{border-right:0}
+  .funnel .k{font-size:12px;color:var(--muted);font-weight:500}
+  .funnel .v{font-size:32px;font-weight:500;letter-spacing:-0.03em;margin:6px 0 10px}
+  .funnel .d{font-size:13px;color:var(--muted);line-height:1.5}
+  .funnel .bar{height:3px;background:var(--rule);margin-top:16px}
+  .funnel .bar span{display:block;height:100%;background:var(--ink)}
+  .note{font-size:12.5px;color:var(--faint);margin-top:14px}
+
+  .offer{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+  .offer > div{padding:22px 22px 4px 0;border-right:1px solid var(--rule);margin-right:22px}
+  .offer > div:last-child{border-right:0;margin-right:0}
+  .offer i{font-size:22px;margin-bottom:14px;display:block}
+  .offer h3{font-size:15px;font-weight:500;margin-bottom:6px}
+  .offer p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+  .price{font-size:13px;font-weight:500;padding-top:12px;border-top:1px dashed var(--rule)}
+
+  .pipe{display:grid;grid-template-columns:repeat(5,1fr);margin-top:28px;border-top:1px solid var(--rule)}
+  .pipe div{padding:16px 14px 0 0;font-size:13px;color:var(--muted);position:relative}
+  .pipe b{display:flex;align-items:center;gap:7px;font-weight:500;color:var(--ink);font-size:13.5px;margin-bottom:4px}
+  .pipe b i{font-size:16px}
+  .pipe .n{position:absolute;top:-7px;left:0;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--ink)}
+  .pipe .human .n{background:var(--ink)}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-weight:500;font-size:12px;color:var(--muted);padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
+  td{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+  td.seg-n{font-weight:500;width:24%;white-space:nowrap}
+  td.seg-n i{font-size:16px;margin-right:8px;vertical-align:-2px;color:var(--muted)}
+  td.co{width:36%}
+  td.why{color:var(--muted)}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  td.m, td.m.num{color:var(--muted)}
+  td.neg{color:var(--neg)}
+
+  .proj{display:grid;grid-template-columns:1fr 300px;gap:44px;align-items:start}
+  .chart{display:flex;align-items:flex-end;gap:28px;height:250px;padding-top:10px;border-bottom:1px solid var(--ink)}
+  .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+  .col .tot{font-size:13px;font-weight:500;margin-bottom:8px}
+  .stack{display:flex;flex-direction:column-reverse;min-height:3px}
+  .stack span{display:block}
+  .xl{display:flex;gap:28px;margin-top:10px}
+  .xl div{flex:1;font-size:12px;color:var(--muted)}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--muted);margin-top:18px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend em{width:9px;height:9px;display:inline-block}
+  .assume{font-size:13px}
+  .assume h4{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:10px}
+  .assume ul{list-style:none;margin-bottom:22px}
+  .assume li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--rule)}
+  .assume li span:last-child{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ptable{margin-top:36px}
+  .ptable tr.total td{font-weight:500;border-bottom:1px solid var(--ink)}
+
+  .risks{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .risks div{font-size:13.5px;color:var(--muted)}
+  .risks b{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:500;font-size:14px;margin-bottom:6px}
+  .risks i{font-size:17px}
+
+  .src{font-size:12px;color:var(--muted);columns:2;column-gap:32px}
+  .src li{list-style:none;margin-bottom:6px;break-inside:avoid}
+  .src a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .src a:hover{border-color:var(--ink)}
+  .tag{color:var(--accent);font-weight:500}
+
+  .view[hidden]{display:none}
+
+  .hbars{margin-top:8px}
+  .hb{display:grid;grid-template-columns:170px 1fr 200px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .hb .who{font-size:14px;font-weight:500}
+  .hb .who small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+  .hb .track{height:10px;background:var(--rule)}
+  .hb .track span{display:block;height:100%;background:var(--ink)}
+  .hb .val{font-size:14px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+  .hb .val small{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}
+  table.comp td{font-size:13.5px}
+  table.comp td:first-child{font-weight:500;white-space:nowrap}
+  table.comp td small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+  .comp-wrap{overflow-x:auto;margin-top:36px}
+  .comp-wrap table{min-width:720px}
+  .takeaways{margin-top:36px}
+  @media (max-width:760px){ .hb{grid-template-columns:1fr;gap:6px} .hb .val{text-align:left} }
+
+  @media (max-width:760px){
+    .wrap{padding:20px 20px 64px}
+    .top{flex-direction:column;align-items:flex-start;margin-bottom:36px}
+    header{flex-direction:column;align-items:flex-start}
+    .meta{text-align:left}
+    .funnel,.offer,.risks,.proj,.pipe{grid-template-columns:1fr}
+    .funnel > div{border-right:0;border-bottom:1px solid var(--rule)}
+    .offer > div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}
+    .pipe div{padding-bottom:14px}
+    .src{columns:1}
+    td.seg-n{white-space:normal}
+  }
+
+  .gate{display:none}
+  .locked .gate{display:grid;place-items:center;min-height:100vh;padding:24px}
+  .locked .wrap{display:none}
+  .gate form{width:100%;max-width:320px}
+  .gate .mark{margin-bottom:28px}
+  .gate h2{font-size:22px;font-weight:500;letter-spacing:-0.02em;margin-bottom:6px}
+  .gate p{font-size:13.5px;color:var(--muted);margin-bottom:20px}
+  .gate .row{display:flex;gap:8px}
+  .gate input{flex:1;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:7px;padding:10px 12px;outline:none}
+  .gate input:focus{border-color:var(--muted)}
+  .gate button{font:inherit;font-size:14px;font-weight:500;background:var(--ink);color:var(--bg);border:0;border-radius:7px;padding:0 16px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .gate .err{font-size:12.5px;color:var(--neg);margin-top:10px;min-height:18px}
+</style>
+</head>
+<body>
+<div class="gate">
+  <form id="gate-form" autocomplete="off">
+    <div class="mark"><i class="ph ph-lock-simple"></i>Market notes · Dec 2026</div>
+    <h2>This page is private.</h2>
+    <p>Enter the password to continue.</p>
+    <div class="row">
+      <input id="gate-pw" type="password" placeholder="Password" aria-label="Password" autofocus>
+      <button type="submit">Open<i class="ph ph-arrow-right"></i></button>
+    </div>
+    <div class="err" id="gate-err"></div>
+  </form>
+</div>
+<div class="wrap">
+
+  <div class="top">
+    <div class="mark"><i class="ph ph-notebook"></i>Market notes · Dec 2026</div>
+    <div class="controls">
+      <button class="icon-btn" id="theme" aria-label="Toggle dark mode"><i class="ph ph-moon"></i><i class="ph ph-sun"></i></button>
+    </div>
+  </div>
+
+  <!-- ============================ AI SERIES ============================ -->
+  <div class="view" id="series">
+
+  <header>
+    <h1>Short series, made with AI.<br><span>4-minute episodes. Market, buyers, and three-year revenue.</span></h1>
+    <div class="meta">Working draft<br>Base case · USD</div>
+  </header>
+
+  <section>
+    <div class="label"><i class="ph ph-chart-pie-slice"></i>Market size</div>
+    <p class="lead">Vertical micro-drama is already a <b>multi-billion-dollar category</b>. In China, AI made over 95% of new titles in Q1 2026. Outside China, most series are still shot live, so production cost is where we can win.</p>
+    <div class="funnel">
+      <div>
+        <div class="k">TAM</div>
+        <div class="v">$11B</div>
+        <div class="d">Global micro-drama revenue in 2025, China included. Omdia expects $14B in 2026.</div>
+        <div class="bar"><span style="width:100%"></span></div>
+      </div>
+      <div>
+        <div class="k">SAM</div>
+        <div class="v">$2.7B</div>
+        <div class="d">Revenue outside China in 2025, where a new app can actually compete. The US is the largest market.</div>
+        <div class="bar"><span style="width:24.5%"></span></div>
+      </div>
+      <div>
+        <div class="k">SOM · Year 3</div>
+        <div class="v">$15.0M</div>
+        <div class="d">About 0.6% of SAM, from the projection below. For scale, ReelShort alone made about $785M in 2025.</div>
+        <div class="bar"><span style="width:0.6%"></span></div>
+      </div>
+    </div>
+    <p class="note">$11B is Omdia's estimate. $2.7B and ReelShort's $785M are Media Partners Asia. The 95% figure is from Caixin's count of 128,000 new titles.</p>
+  </section>
+
+  <section>
+    <div class="label"><i class="ph ph-ranking"></i>Chinese competitors · what they make now</div>
+    <p class="lead">Chinese companies own this category at home and abroad. <b>Monthly revenue</b> for each, using the most recent public figure we could find:</p>
+
+    <div class="hbars">
+      <div class="hb"><div class="who">Hongguo<small>ByteDance · China</small></div><div class="track"><span style="width:100%"></span></div><div class="val">~$230M / mo<small>Ad revenue, Q1 2026 avg</small></div></div>
+      <div class="hb"><div class="who">ReelShort<small>Crazy Maple · overseas</small></div><div class="track"><span style="width:28.4%"></span></div><div class="val">~$65M / mo<small>2025 avg</small></div></div>
+      <div class="hb"><div class="who">DramaWave<small>Kunlun Tech · overseas</small></div><div class="track"><span style="width:28.3%"></span></div><div class="val">$65M+ / mo<small>Best month, H1 2026</small></div></div>
+      <div class="hb"><div class="who">NetShort<small>Maiya Media · overseas</small></div><div class="track"><span style="width:14.1%"></span></div><div class="val">$32.4M / mo<small>In-app, Oct 2026</small></div></div>
+      <div class="hb"><div class="who">DramaBox<small>Dianzhong · overseas</small></div><div class="track"><span style="width:10%"></span></div><div class="val">~$23M / mo<small>Consumer spend, 2025 avg</small></div></div>
+    </div>
+    <p class="note">The bases differ (ad revenue, in-app revenue, consumer spend), so compare scale, not exact numbers. Hongguo's figure is 36Kr's report of over ¥5B in Q1 2026. ByteDance doesn't disclose it.</p>
+
+    <div class="comp-wrap">
+    <table class="comp">
+      <thead><tr><th>Company</th><th>Model</th><th>Revenue</th><th>Profit</th><th>Signal</th></tr></thead>
+      <tbody>
+        <tr><td>ByteDance<small>Hongguo</small></td><td>Free, ad-funded</td><td>>¥5B (~$700M) in Q1 2026</td><td class="why">Not disclosed. Reported to be profitable.</td><td class="why">168M daily users, Jul 2026, up 107% YoY</td></tr>
+        <tr><td>COL Group<small>49% of ReelShort</small></td><td>Paid, coins + subscription</td><td>ReelShort ~$785M (2025). COL ¥1.66B (2025)</td><td class="why">ReelShort −$12M. COL lost ¥226M in H1 2025.</td><td class="why">Largest overseas app, ~29% share</td></tr>
+        <tr><td>Kunlun Tech<small>DramaWave</small></td><td>Paid</td><td>¥580M in H1 2025. $65M+ best month in H1 2026</td><td class="why">83% gross margin (H1 2025). Group profit swings with ad spend.</td><td class="why">Over 90% of its July 2026 new series were AI-made</td></tr>
+        <tr><td>Dianzhong<small>DramaBox</small></td><td>Paid</td><td>$276M consumer spend (2025)</td><td class="why">3.2% net margin</td><td class="why">~21% overseas share</td></tr>
+        <tr><td>Maiya Media<small>NetShort</small></td><td>Paid</td><td>$32.4M in-app (Oct 2026)</td><td class="why">Not disclosed</td><td class="why">#2 overseas, Sep–Oct 2026</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="risks takeaways">
+      <div><b><i class="ph ph-television-simple"></i>Free won at home</b>Hongguo is free and ad-funded, and makes more than the top paid apps combined. Paywalls are losing ground in China.</div>
+      <div><b><i class="ph ph-chart-line-down"></i>Abroad: big revenue, thin profit</b>ReelShort lost money on about $785M of revenue, and DramaBox kept 3.2%. Ad spend takes almost everything.</div>
+      <div><b><i class="ph ph-sparkle"></i>AI is where the margin is</b>DramaWave moved to over 90% AI-made series and reports an 83% gross margin. That's the model we'd be copying.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label"><i class="ph ph-flow-arrow"></i>Where AI sits in production</div>
+    <p class="lead">AI handles the expensive middle of production. People keep the parts audiences judge: the story hooks and the final cut.</p>
+    <div class="pipe">
+      <div class="human"><span class="n"></span><b><i class="ph ph-lightbulb"></i>Concept</b>Writers pick tropes from app retention data.</div>
+      <div><span class="n"></span><b><i class="ph ph-scroll"></i>Script</b>An LLM drafts. An editor rewrites the hooks and cliffhangers.</div>
+      <div><span class="n"></span><b><i class="ph ph-user-focus"></i>Cast & look</b>Consistent AI characters, locked once per series.</div>
+      <div><span class="n"></span><b><i class="ph ph-video-camera"></i>Generate</b>Shots, voice and music, about 3× the footage needed.</div>
+      <div class="human"><span class="n"></span><b><i class="ph ph-scissors"></i>Edit</b>A human editor cuts, paces and grades the episode.</div>
+    </div>
+    <div class="funnel">
+      <div>
+        <div class="k">Live-action series · North America</div>
+        <div class="v">~$200k</div>
+        <div class="d">Industry figure for a full micro-drama series, as quoted by MIT Technology Review.</div>
+        <div class="bar"><span style="width:100%"></span></div>
+      </div>
+      <div>
+        <div class="k">Our series · Year 1</div>
+        <div class="v">$48k</div>
+        <div class="d">30 episodes × 4 min = 120 finished minutes at $400 per minute, including retakes and editing.</div>
+        <div class="bar"><span style="width:24%"></span></div>
+      </div>
+      <div>
+        <div class="k">Our series · Year 3</div>
+        <div class="v">$30k</div>
+        <div class="d">$250 per finished minute as models get cheaper and our pipeline matures.</div>
+        <div class="bar"><span style="width:15%"></span></div>
+      </div>
+    </div>
+    <p class="note">Our per-minute costs are assumptions. Public figures vary a lot. One vendor quotes about $1,000 per 1.5–2 minute episode. One analysis argues that generation keeps getting cheaper while finished episodes get more expensive, because of retakes and QC.</p>
+  </section>
+
+  <section>
+    <div class="label"><i class="ph ph-package"></i>What we sell</div>
+    <div class="offer">
+      <div>
+        <i class="ph ph-device-mobile"></i>
+        <h3>Our own app</h3>
+        <p>The first episodes are free, then viewers pay with coins or a subscription. We keep the audience data, which feeds back into what we write next.</p>
+        <div class="price">~$15 / mo per paying viewer</div>
+      </div>
+      <div>
+        <i class="ph ph-handshake"></i>
+        <h3>Series licensing</h3>
+        <p>We license finished series to apps that need volume. Low cost per series lets us sell cheaper than live-action studios.</p>
+        <div class="price">$40k–60k per series</div>
+      </div>
+      <div>
+        <i class="ph ph-megaphone"></i>
+        <h3>Branded series</h3>
+        <p>Brands commission a short series that works as an ad. Production is paid upfront, so there's no audience risk.</p>
+        <div class="price">$75k–120k per series</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label"><i class="ph ph-buildings"></i>Who buys</div>
+    <table>
+      <thead><tr><th>Segment</th><th>Example companies</th><th>Why they pay</th></tr></thead>
+      <tbody>
+        <tr><td class="seg-n"><i class="ph ph-film-strip"></i>Micro-drama apps</td><td class="co">ReelShort, DramaBox, DramaWave, NetShort</td><td class="why">They need new titles every week, and live shoots outside China cost them the most.</td></tr>
+        <tr><td class="seg-n"><i class="ph ph-play-circle"></i>Short-video platforms</td><td class="co">YouTube Shorts, TikTok, Snapchat</td><td class="why">Serialized shows keep viewers coming back. Revenue share or licensing.</td></tr>
+        <tr><td class="seg-n"><i class="ph ph-game-controller"></i>Mobile games</td><td class="co">Story-driven and casual game studios</td><td class="why">They already buy drama-style video ads. A series is a longer, better-performing version.</td></tr>
+        <tr><td class="seg-n"><i class="ph ph-shopping-bag"></i>D2C and consumer apps</td><td class="co">Brands that already spend on creator video</td><td class="why">Branded series replace one-off UGC ads and run for weeks.</td></tr>
+        <tr><td class="seg-n"><i class="ph ph-users"></i>Viewers</td><td class="co">Our own app, US-first</td><td class="why">Same habit as today's micro-drama apps, with more episodes released faster.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Company names show who fits each segment. None of them has shown interest.</p>
+  </section>
+
+  <section>
+    <div class="label"><i class="ph ph-trend-up"></i>Revenue projection · base case</div>
+    <div class="proj">
+      <div>
+        <div class="chart">
+          <div class="col"><div class="tot">$0.67M</div><div class="stack" style="height:3.93%"><span style="height:53.7%;background:var(--s1)"></span><span style="height:23.9%;background:var(--s2)"></span><span style="height:22.4%;background:var(--s3)"></span></div></div>
+          <div class="col"><div class="tot">$4.25M</div><div class="stack" style="height:24.9%"><span style="height:63.5%;background:var(--s1)"></span><span style="height:17.6%;background:var(--s2)"></span><span style="height:18.9%;background:var(--s3)"></span></div></div>
+          <div class="col"><div class="tot">$15.0M</div><div class="stack" style="height:88%"><span style="height:72%;background:var(--s1)"></span><span style="height:12%;background:var(--s2)"></span><span style="height:16%;background:var(--s3)"></span></div></div>
+        </div>
+        <div class="xl"><div>Year 1</div><div>Year 2</div><div>Year 3</div></div>
+        <div class="legend">
+          <span><em style="background:var(--s1)"></em>Own app</span>
+          <span><em style="background:var(--s2)"></em>Licensing</span>
+          <span><em style="background:var(--s3)"></em>Branded</span>
+        </div>
+      </div>
+      <div class="assume">
+        <h4>Assumptions (per year)</h4>
+        <ul>
+          <li><span>Series released</span><span>12 → 40 → 100</span></li>
+          <li><span>Avg paying viewers</span><span>2k → 15k → 60k</span></li>
+          <li><span>Revenue / payer / mo</span><span>$15</span></li>
+          <li><span>Series licensed</span><span>4 → 15 → 30</span></li>
+          <li><span>License fee</span><span>$40k → $50k → $60k</span></li>
+          <li><span>Branded series</span><span>2 → 8 → 20</span></li>
+          <li><span>Branded fee</span><span>$75k → $100k → $120k</span></li>
+        </ul>
+        <h4>Costs</h4>
+        <ul>
+          <li><span>Cost / finished minute</span><span>$400 → $320 → $250</span></li>
+          <li><span>User acquisition</span><span>50% of app rev.</span></li>
+          <li><span>Store & payment fees</span><span>25% of app rev.</span></li>
+        </ul>
+      </div>
+    </div>
+    <table class="ptable">
+      <thead><tr><th>Line</th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">Year 3</th></tr></thead>
+      <tbody>
+        <tr><td>Own app</td><td class="num">$360k</td><td class="num">$2.70M</td><td class="num">$10.80M</td></tr>
+        <tr><td>Series licensing</td><td class="num">$160k</td><td class="num">$0.75M</td><td class="num">$1.80M</td></tr>
+        <tr><td>Branded series</td><td class="num">$150k</td><td class="num">$0.80M</td><td class="num">$2.40M</td></tr>
+        <tr class="total"><td>Revenue</td><td class="num">$670k</td><td class="num">$4.25M</td><td class="num">$15.00M</td></tr>
+        <tr><td class="m">Production</td><td class="num m">−$576k</td><td class="num m">−$1.54M</td><td class="num m">−$3.00M</td></tr>
+        <tr><td class="m">User acquisition</td><td class="num m">−$180k</td><td class="num m">−$1.35M</td><td class="num m">−$5.40M</td></tr>
+        <tr><td class="m">Store & payment fees</td><td class="num m">−$90k</td><td class="num m">−$0.68M</td><td class="num m">−$2.70M</td></tr>
+        <tr class="total"><td>Contribution</td><td class="num neg">−$176k</td><td class="num">$0.69M</td><td class="num">$3.90M</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Contribution is before salaries and overhead. In this category, user acquisition decides who survives: Media Partners Asia reports ReelShort, the category leader, posted a $12M annual loss, and DramaBox ran a 3.2% net margin.</p>
+  </section>
+
+  <section>
+    <div class="label"><i class="ph ph-megaphone-simple"></i>Distribution · organic first</div>
+    <p class="lead">The incumbents buy almost every viewer with ads. We plan to <b>earn them first</b>. AI-made clips are going viral on every short-video feed right now, and making a clip costs us almost nothing, so we can post far more than a studio shooting live.</p>
+    <div class="risks takeaways">
+      <div><b><i class="ph ph-film-reel"></i>Reels, Shorts, TikTok</b>Cut every episode's strongest 30–60 seconds as a free teaser that ends on the cliffhanger and links to the app. Post daily, per series.</div>
+      <div><b><i class="ph ph-x-logo"></i>X</b>Post the "made with AI" story alongside the clips. The process itself spreads, and it brings in creators and press as well as viewers.</div>
+      <div><b><i class="ph ph-reddit-logo"></i>Reddit</b>Seed early episodes in AI-video and genre communities, and use the comments to pick which series get a second season.</div>
+    </div>
+    <p class="note">The projection still assumes ad spend at 50% of app revenue. Any viewer we get organically comes straight off that line, which is our biggest cost by year 3. That's upside the base case doesn't count.</p>
+  </section>
+
+  <section>
+    <div class="label"><i class="ph ph-warning"></i>What breaks this</div>
+    <div class="risks">
+      <div><b><i class="ph ph-timer"></i>4 minutes is long</b>The category runs on 1–2 minute episodes with a cliffhanger every minute. Longer episodes need tighter writing, or viewers drop off before the paywall.</div>
+      <div><b><i class="ph ph-currency-circle-dollar"></i>Paid acquisition</b>Cheap production doesn't help if every viewer is bought with ads. Organic reach is the counter, but feeds change their algorithms often, so it can't be the only plan.</div>
+      <div><b><i class="ph ph-seal-warning"></i>AI content rules</b>China has required AI-drama labels since Sept 2026, and platforms are tightening monetization of mass-produced content. Disclosure needs to be built in.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label"><i class="ph ph-link-simple"></i>Sources</div>
+    <ul class="src">
+      <li><a href="https://www.screendaily.com/news/microdrama-revenues-hit-20bn-in-2026-but-profits-remain-elusive-outside-china/5222807.article">Screen Daily: Omdia and Media Partners Asia figures</a> ($11B global, $2.7B outside China, ReelShort and DramaBox)</li>
+      <li><a href="https://sensortower.com/blog/state-of-short-drama-apps-2025">Sensor Tower: State of short drama apps 2025</a></li>
+      <li><a href="https://www.caixinglobal.com/2026-06-01/cover-story-how-ai-took-over-chinas-micro-drama-industry-in-90-days-102449814.html">Caixin: How AI took over China's micro-drama industry</a> (95% of new titles)</li>
+      <li><a href="https://www.technologyreview.com/2026/05/15/1137326/chinese-short-dramas-ai/amp/">MIT Technology Review: Chinese short dramas and AI</a> (~$200k per series, 80–90% cut)</li>
+      <li><a href="https://invideo.io/blog/ai-micro-drama-cost/">invideo: AI micro-drama cost</a> (vendor figure)</li>
+      <li><a href="https://yage.ai/share/ai-micro-drama-cost-revisited-en-20261013.html">AI micro-drama cost, revisited</a> (finished cost rising)</li>
+      <li><a href="https://technode.com/2026/10/20/china-ai-microdrama-boom-global-mobile-viewing/">TechNode: Hongguo daily users</a> (168M, Jul 2026)</li>
+      <li><a href="https://eu.36kr.com/en/p/4076026869633922">36Kr: Hongguo revenue</a> (>¥5B Q1 2026, unconfirmed)</li>
+      <li><a href="https://finance.eastmoney.com/a/202608193846710612.html">Eastmoney: Kunlun Tech H1 2026</a> (DramaWave $65M+ month)</li>
+      <li><a href="https://www.caixinglobal.com/2025-08-29/chinese-micro-drama-apps-expand-overseas-but-fierce-competition-hits-profits-102356501.html">Caixin: overseas apps and profits</a> (DramaWave margin, COL loss)</li>
+      <li><a href="https://www.advanced-television.com/?p=295969">Advanced Television: NetShort #2</a> (Oct 2026)</li>
+      <li><a href="https://www.ai-market-watch.com/company/col-group-chinese-online">COL Group profile</a> (2025 revenue, ReelShort stake)</li>
+      <li><span class="tag">Assumption</span> Series counts, viewers, fees, cost per minute, UA and fee shares</li>
+    </ul>
+  </section>
+
+  </div>
+
+</div>
+
+<script>
+  const HASH = '17a63e19755a1f67f743af2ea1c59f4e973e304ca688c8ba7609a7892cf44469';
+  async function sha256(t){
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+  }
+  document.getElementById('gate-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (await sha256(document.getElementById('gate-pw').value) === HASH){
+      sessionStorage.setItem('unlocked','1');
+      document.documentElement.classList.remove('locked');
+    } else {
+      document.getElementById('gate-err').textContent = 'Wrong password.';
+    }
+  });
+  document.getElementById('theme').addEventListener('click', () => {
+    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    localStorage.setItem('theme', t);
+  });
+</script>
+</body>
+</html>
