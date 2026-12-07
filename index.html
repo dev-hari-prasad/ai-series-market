@@ -167,6 +167,53 @@
   .gate input:focus{border-color:var(--muted)}
   .gate button{font:inherit;font-size:14px;font-weight:500;background:var(--ink);color:var(--bg);border:0;border-radius:7px;padding:0 16px;cursor:pointer;display:flex;align-items:center;gap:6px}
   .gate .err{font-size:12.5px;color:var(--neg);margin-top:10px;min-height:18px}
+  /* app screenshots */
+  .apps{display:flex;flex-direction:column}
+  .app{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--rule)}
+  .app:first-child{padding-top:4px}
+  .app:last-child{border-bottom:0}
+  .app h3{font-size:15px;font-weight:500;margin-bottom:2px}
+  .app .by{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .app dl{font-size:12.5px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin-bottom:14px}
+  .app dt{color:var(--muted)}
+  .app dd{font-weight:500;font-variant-numeric:tabular-nums}
+  .app a.store{font-size:12.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);display:inline-flex;align-items:center;gap:5px}
+  .app a.store:hover{border-color:var(--ink)}
+  .shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .shots img{height:300px;width:auto;border-radius:12px;border:1px solid var(--rule);background:var(--card);flex:none}
+
+  /* launch plan */
+  .plan3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);background:var(--card);margin-top:26px}
+  .plan3 > div{padding:22px;border-right:1px solid var(--rule)}
+  .plan3 > div:last-child{border-right:0}
+  .plan3 .k{font-size:12px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:7px}
+  .plan3 .k i{font-size:15px;color:var(--ink)}
+  .plan3 .v{font-size:28px;font-weight:500;letter-spacing:-0.03em;margin:8px 0 8px}
+  .plan3 .d{font-size:13px;color:var(--muted)}
+  .sub{font-size:13px;font-weight:500;margin:40px 0 14px;display:flex;align-items:center;gap:8px}
+  .sub i{font-size:16px}
+  .calc{display:grid;grid-template-columns:280px 1fr;gap:40px;margin-top:8px}
+  .ctrl label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:18px}
+  .ctrl .lv{display:flex;justify-content:space-between;margin-bottom:8px}
+  .ctrl .lv b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+  .ctrl input[type=range]{width:100%;accent-color:var(--ink)}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+  .kpis div{padding:14px 14px 14px 0;border-bottom:1px solid var(--rule)}
+  .kpis span{display:block;font-size:12px;color:var(--muted)}
+  .kpis b{display:block;font-size:22px;font-weight:500;letter-spacing:-0.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+  .cashchart{margin-top:24px}
+  .cashchart svg{width:100%;height:auto;display:block}
+  .cashchart .pos{fill:var(--s1)} .cashchart .negb{fill:var(--neg)}
+  .cashchart .zero{stroke:var(--muted);stroke-width:1}
+  .cashchart .cum{fill:none;stroke:var(--accent);stroke-width:2}
+  .cashchart .cumdot{fill:var(--accent)}
+  .cashchart text{fill:var(--muted);font-size:11px;font-family:inherit}
+  @media (max-width:760px){
+    .app{grid-template-columns:1fr;gap:14px}
+    .shots img{height:240px}
+    .plan3,.calc,.kpis{grid-template-columns:1fr}
+    .plan3 > div{border-right:0;border-bottom:1px solid var(--rule)}
+  }
 </style>
 </head>
 <body>
@@ -256,6 +303,59 @@
       <div><b><i class="ph ph-chart-line-down"></i>Abroad: big revenue, thin profit</b>ReelShort lost money on about $785M of revenue, and DramaBox kept 3.2%. Ad spend takes almost everything.</div>
       <div><b><i class="ph ph-sparkle"></i>AI is where the margin is</b>DramaWave moved to over 90% AI-made series and reports an 83% gross margin. That's the model we'd be copying.</div>
     </div>
+  </section>
+
+  <section>
+    <div class="label"><i class="ph ph-device-mobile-camera"></i>Competitor apps · screenshots</div>
+    <p class="lead">What the market leaders show on their App Store pages. They all use the same pattern: <b>full-screen vertical player, poster grid, and coins or ads to unlock the next episode.</b></p>
+    <div class="apps" style="margin-top:26px">
+      <div class="app">
+        <div>
+          <h3>ReelShort</h3>
+          <div class="by">Crazy Maple (COL Group) · US</div>
+          <dl><dt>Rating</dt><dd>4.7 · 544K</dd><dt>Age</dt><dd>12+</dd></dl>
+          <a class="store" href="https://apps.apple.com/us/app/reelshort-stream-drama-tv/id1636235979" target="_blank" rel="noopener">App Store<i class="ph ph-arrow-up-right"></i></a>
+        </div>
+        <div class="shots"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a0/cc/a7/a0cca72f-3394-6bc2-a1a5-7ac3903d3a1b/en01.jpg/600x1300bb.jpg" alt="ReelShort App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/27/60/91/276091e9-fcce-3dcc-0982-7542a4b68820/en02.jpg/600x1300bb.jpg" alt="ReelShort App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f0/eb/99/f0eb990f-c8df-edce-7f35-7e48fb054164/en03.jpg/600x1300bb.jpg" alt="ReelShort App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/66/0d/f0/660df046-5f77-d6fd-4d0b-53f7147dda08/en04.jpg/600x1300bb.jpg" alt="ReelShort App Store screenshot" loading="lazy" referrerpolicy="no-referrer"></div>
+      </div>
+      <div class="app">
+        <div>
+          <h3>DramaBox</h3>
+          <div class="by">Dianzhong (StoryMatrix) · US</div>
+          <dl><dt>Rating</dt><dd>4.8 · 914K</dd><dt>Age</dt><dd>17+</dd></dl>
+          <a class="store" href="https://apps.apple.com/us/app/dramabox-stream-drama-shorts/id6445905219" target="_blank" rel="noopener">App Store<i class="ph ph-arrow-up-right"></i></a>
+        </div>
+        <div class="shots"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6c/30/c0/6c30c0ae-24f3-1ead-f6f5-564377e42fad/01.png/600x1300bb.jpg" alt="DramaBox App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7d/b6/d2/7db6d235-7d98-069d-3888-26b73277f08d/02.png/600x1300bb.jpg" alt="DramaBox App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4b/9a/a2/4b9aa20d-71e8-44cb-209b-a753fc5c46f7/03.png/600x1300bb.jpg" alt="DramaBox App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2e/b5/34/2eb534c1-2060-62f8-c6ed-e6e745986c1b/04.png/600x1300bb.jpg" alt="DramaBox App Store screenshot" loading="lazy" referrerpolicy="no-referrer"></div>
+      </div>
+      <div class="app">
+        <div>
+          <h3>DramaWave</h3>
+          <div class="by">Kunlun Tech (Skywork AI) · US</div>
+          <dl><dt>Rating</dt><dd>4.9 · 220K</dd><dt>Age</dt><dd>17+</dd></dl>
+          <a class="store" href="https://apps.apple.com/us/app/dramawave-dramas-reels/id6670430706" target="_blank" rel="noopener">App Store<i class="ph ph-arrow-up-right"></i></a>
+        </div>
+        <div class="shots"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/db/92/80/db928090-7ff2-d931-64ad-8656095c8760/_U82f1_U8bed-07.jpg/600x1300bb.jpg" alt="DramaWave App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/49/12/c9/4912c9b1-22ec-08d5-5cb0-2ba15b582f25/_U82f1_U8bed-2.jpg/600x1300bb.jpg" alt="DramaWave App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3c/d0/a0/3cd0a0f3-ee35-12b3-ba89-c28937a01e54/DramaWave_AppStore06_US_EN.jpg/600x1300bb.jpg" alt="DramaWave App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ed/b0/1f/edb01f47-26ea-4c86-7fa8-4859114ea845/_U82f1_U8bed_01.jpg/600x1300bb.jpg" alt="DramaWave App Store screenshot" loading="lazy" referrerpolicy="no-referrer"></div>
+      </div>
+      <div class="app">
+        <div>
+          <h3>NetShort</h3>
+          <div class="by">Maiya Media (NetStory) · US</div>
+          <dl><dt>Rating</dt><dd>4.7 · 275K</dd><dt>Age</dt><dd>17+</dd></dl>
+          <a class="store" href="https://apps.apple.com/us/app/netshort-popular-dramas-tv/id6504849169" target="_blank" rel="noopener">App Store<i class="ph ph-arrow-up-right"></i></a>
+        </div>
+        <div class="shots"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5b/d8/80/5bd880b6-8b3b-ca65-00e3-5a80450c84ff/01.jpg/600x1300bb.jpg" alt="NetShort App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ee/7c/eb/ee7ceb20-378d-293a-c550-12f2723ffe3a/02.jpg/600x1300bb.jpg" alt="NetShort App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c6/2c/8c/c62c8c20-c592-1191-237f-0b67e9ac10a8/03.jpg/600x1300bb.jpg" alt="NetShort App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0d/ca/d0/0dcad0bd-6753-68f5-b4bd-6880336629aa/04.jpg/600x1300bb.jpg" alt="NetShort App Store screenshot" loading="lazy" referrerpolicy="no-referrer"></div>
+      </div>
+      <div class="app">
+        <div>
+          <h3>Hongguo 红果短剧</h3>
+          <div class="by">ByteDance · China</div>
+          <dl><dt>Rating</dt><dd>4.7 · 10M</dd><dt>Age</dt><dd>9+</dd></dl>
+          <a class="store" href="https://apps.apple.com/cn/app/id6451407032" target="_blank" rel="noopener">App Store<i class="ph ph-arrow-up-right"></i></a>
+        </div>
+        <div class="shots"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ce/c5/2f/cec52faa-531a-ec0c-71c7-5022afd283cf/ogysfKZIALAwAmfhAQLQGFIGfesZdnxICMIAbA.jpeg/600x1300bb.jpg" alt="Hongguo 红果短剧 App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7d/85/03/7d8503f4-5578-6cd9-1528-b8b2e40e60da/oUPiPZBdEqkBALAPbf9qGA2z1ZAxIB8jgAiQBA.jpeg/600x1300bb.jpg" alt="Hongguo 红果短剧 App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9f/d9/bc/9fd9bc46-608d-2cfe-1184-f8f8d1fda867/o4bLSABB1Bx5IL8iiAA2WBExZgCGfg9QRkAZAP.jpeg/600x1300bb.jpg" alt="Hongguo 红果短剧 App Store screenshot" loading="lazy" referrerpolicy="no-referrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/87/33/2d/87332d97-090f-ac39-7ed4-427d1c85c59e/oMjZGBx02BA9BiA1AgifgBQ0lx2ALrEVkAB2ZP.jpeg/600x1300bb.jpg" alt="Hongguo 红果短剧 App Store screenshot" loading="lazy" referrerpolicy="no-referrer"></div>
+      </div>
+    </div>
+    <p class="note">Screenshots, ratings and age ratings come from each app's App Store listing (US store; Hongguo from the China store), pulled Dec 2026. Images load directly from Apple.</p>
   </section>
 
   <section>
@@ -382,6 +482,47 @@
   </section>
 
   <section>
+    <div class="label"><i class="ph ph-rocket-launch"></i>Launch plan · ads first</div>
+    <p class="lead">At launch the app is free and runs on ads only, the way Hongguo does. The goal is for <b>ad revenue to cover content and running costs every month</b> before we turn on paid tiers.</p>
+
+    <div class="plan3">
+      <div><div class="k"><i class="ph ph-stack"></i>Launch library</div><div class="v">$160k</div><div class="d">10 series × 10 episodes = 100 episodes, 400 minutes (6.7 hours). Spread across the genres that top the charts. At $400 per finished minute.</div></div>
+      <div><div class="k"><i class="ph ph-calendar-dots"></i>Monthly slate</div><div class="v">$80k / mo</div><div class="d">3 new series pilots (10 episodes each), plus 20 episodes continuing the winners. 200 minutes a month.</div></div>
+      <div><div class="k"><i class="ph ph-scissors"></i>Kill rule</div><div class="v">Top ⅓</div><div class="d">Only the top third of series by episode 1→10 completion get more episodes. The rest stop at 10, so we never pay for a full season of a flop.</div></div>
+    </div>
+
+    <div class="sub"><i class="ph ph-currency-dollar"></i>How ads pay it back</div>
+    <div class="plan3" style="margin-top:0">
+      <div><div class="k"><i class="ph ph-film-strip"></i>Between episodes</div><div class="v">1 ad / ep</div><div class="d">One interstitial each time an episode ends. A 4-minute episode means far fewer interruptions than the 1-minute apps.</div></div>
+      <div><div class="k"><i class="ph ph-lock-key-open"></i>Rewarded unlock</div><div class="v">$16–20</div><div class="d">Watch a 30-second ad to unlock the next batch. Rewarded video earns the highest rate: about $16–20 per 1,000 views in the US.</div></div>
+      <div><div class="k"><i class="ph ph-user"></i>Per daily viewer</div><div class="v">~$2 / mo</div><div class="d">30 minutes a day = 7.5 episodes = 7.5 ads. At 90% of ad slots filled and $10 per 1,000 ads (blended), that's about $0.07 a day.</div></div>
+    </div>
+
+    <div class="sub"><i class="ph ph-sliders-horizontal"></i>Break-even calculator · first 12 months</div>
+    <div class="calc">
+      <div class="ctrl">
+        <label><div class="lv">Revenue per 1,000 ads (blended)<b id="o-ecpm"></b></div><input id="i-ecpm" type="range" min="4" max="20" step="1" value="10"></label>
+        <label><div class="lv">Minutes watched / user / day<b id="o-min"></b></div><input id="i-min" type="range" min="10" max="60" step="5" value="30"></label>
+        <label><div class="lv">Cost per finished minute<b id="o-cpm"></b></div><input id="i-cpm" type="range" min="150" max="600" step="25" value="400"></label>
+        <label><div class="lv">Organic growth vs. base<b id="o-g"></b></div><input id="i-g" type="range" min="0.5" max="1.5" step="0.1" value="1"></label>
+      </div>
+      <div>
+        <div class="kpis">
+          <div><span>Cash needed (peak)</span><b id="k-peak"></b></div>
+          <div><span>Monthly net positive</span><b id="k-pos"></b></div>
+          <div><span>All money recovered</span><b id="k-pay"></b></div>
+          <div><span>Break-even daily users</span><b id="k-be"></b></div>
+          <div><span>Monthly costs</span><b id="k-burn"></b></div>
+          <div><span>Month-12 net</span><b id="k-m12"></b></div>
+        </div>
+        <div class="cashchart"><svg id="cash" viewBox="0 0 720 230" role="img" aria-label="Monthly net and cumulative cash"></svg></div>
+        <div class="legend"><span><em style="background:var(--s1)"></em>Monthly net</span><span><em style="background:var(--neg)"></em>Monthly loss</span><span><em style="background:var(--accent)"></em>Cumulative cash, incl. launch</span></div>
+      </div>
+    </div>
+    <p class="note">Base daily users (organic): 5k, 12k, 22k, 35k, 48k, 60k, 72k, 84k, 95k, 105k, 115k and 125k over months 1–12. Monthly costs = the content slate + $10k for ops and tools + about $0.10 per daily user for streaming. No paid ads, no salaries. US ad rates are third-party estimates. Every number here is an assumption you can change.</p>
+  </section>
+
+  <section>
     <div class="label"><i class="ph ph-megaphone-simple"></i>Distribution · organic first</div>
     <p class="lead">The incumbents buy almost every viewer with ads. We plan to <b>earn them first</b>. AI-made clips are going viral on every short-video feed right now, and making a clip costs us almost nothing, so we can post far more than a studio shooting live.</p>
     <div class="risks takeaways">
@@ -416,6 +557,9 @@
       <li><a href="https://www.caixinglobal.com/2025-08-29/chinese-micro-drama-apps-expand-overseas-but-fierce-competition-hits-profits-102356501.html">Caixin: overseas apps and profits</a> (DramaWave margin, COL loss)</li>
       <li><a href="https://www.advanced-television.com/?p=295969">Advanced Television: NetShort #2</a> (Oct 2026)</li>
       <li><a href="https://www.ai-market-watch.com/company/col-group-chinese-online">COL Group profile</a> (2025 revenue, ReelShort stake)</li>
+      <li><a href="https://apps.apple.com/us/app/reelshort-stream-drama-tv/id1636235979">App Store listings</a> (screenshots, ratings)</li>
+      <li><a href="https://revenueflex.com/blog/app-ad-revenue-benchmarks-2026">RevenueFlex: app ad revenue benchmarks 2026</a> (US rewarded ~$16–20 per 1,000)</li>
+      <li><a href="https://senalnews.com/en/data/short-drama-drives-global-non-gaming-app-market">Mintegral via Señal News</a> (57.6% of drama apps are hybrid, 39.9% ads-only)</li>
       <li><span class="tag">Assumption</span> Series counts, viewers, fees, cost per minute, UA and fee shares</li>
     </ul>
   </section>
@@ -444,6 +588,38 @@
     document.documentElement.dataset.theme = t;
     localStorage.setItem('theme', t);
   });
+</script>
+<script>
+  (function(){
+    const base=[5,12,22,35,48,60,72,84,95,105,115,125].map(k=>k*1000);
+    const $=id=>document.getElementById(id);
+    const money=v=>{const a=Math.abs(v),sg=v<0?'−':'';return a>=1e6?sg+'$'+(a/1e6).toFixed(2)+'M':sg+'$'+Math.round(a/1e3)+'k'};
+    function run(){
+      const ecpm=+$('i-ecpm').value, mins=+$('i-min').value, cpm=+$('i-cpm').value, g=+$('i-g').value;
+      $('o-ecpm').textContent='$'+ecpm; $('o-min').textContent=mins+' min'; $('o-cpm').textContent='$'+cpm; $('o-g').textContent=g.toFixed(1)+'×';
+      const perDAU=(mins/4)*0.9*ecpm/1000*30 - 0.10;
+      const fixed=200*cpm+10000, launch=400*cpm;
+      let cum=-launch, peak=cum, pos=null, pay=null; const net=[], cums=[];
+      base.forEach((d,i)=>{const n=d*g*perDAU-fixed; net.push(n); cum+=n; cums.push(cum); if(cum<peak)peak=cum; if(pos===null&&n>0)pos=i+1; if(pay===null&&cum>=0)pay=i+1;});
+      $('k-peak').textContent=money(-peak);
+      $('k-pos').textContent=pos?'Month '+pos:'After 12';
+      $('k-pay').textContent=pay?'Month '+pay:'After 12';
+      $('k-be').textContent=perDAU>0?Math.round(fixed/perDAU/1000)+'k':'—';
+      $('k-burn').textContent=money(fixed);
+      $('k-m12').textContent=money(net[11]);
+      // chart
+      const W=720,H=230,top=12,bot=24,left=0,bw=36,gap=(W-12*bw)/12;
+      const all=net.concat(cums,[-launch,0]); const mx=Math.max(...all), mn=Math.min(...all);
+      const y=v=>top+(mx-v)/(mx-mn)*(H-top-bot);
+      let svg=`<line class="zero" x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}"/>`;
+      net.forEach((n,i)=>{const x=gap/2+i*(bw+gap); const y0=y(0), y1=y(n); svg+=`<rect class="${n>=0?'pos':'negb'}" x="${x}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}"/><text x="${x+bw/2}" y="${H-6}" text-anchor="middle">M${i+1}</text>`;});
+      const pts=cums.map((c,i)=>`${gap/2+i*(bw+gap)+bw/2},${y(c)}`).join(' ');
+      svg+=`<polyline class="cum" points="${pts}"/>`+cums.map((c,i)=>`<circle class="cumdot" r="3" cx="${gap/2+i*(bw+gap)+bw/2}" cy="${y(c)}"/>`).join('');
+      $('cash').innerHTML=svg;
+    }
+    ['i-ecpm','i-min','i-cpm','i-g'].forEach(id=>$(id).addEventListener('input',run));
+    run();
+  })();
 </script>
 </body>
 </html>
