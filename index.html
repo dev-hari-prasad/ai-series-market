@@ -201,6 +201,7 @@
   .kpis div{padding:14px 14px 14px 0;border-bottom:1px solid var(--rule)}
   .kpis span{display:block;font-size:12px;color:var(--muted)}
   .kpis b{display:block;font-size:22px;font-weight:500;letter-spacing:-0.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+  .pipe.p4{grid-template-columns:repeat(4,1fr);margin-top:0}
   .cashchart{margin-top:24px}
   .cashchart svg{width:100%;height:auto;display:block}
   .cashchart .pos{fill:var(--s1)} .cashchart .negb{fill:var(--neg)}
@@ -211,7 +212,7 @@
   @media (max-width:760px){
     .app{grid-template-columns:1fr;gap:14px}
     .shots img{height:240px}
-    .plan3,.calc,.kpis{grid-template-columns:1fr}
+    .plan3,.calc,.kpis,.pipe.p4{grid-template-columns:1fr}
     .plan3 > div{border-right:0;border-bottom:1px solid var(--rule)}
   }
 </style>
@@ -482,44 +483,62 @@
   </section>
 
   <section>
-    <div class="label"><i class="ph ph-rocket-launch"></i>Launch plan · ads first</div>
-    <p class="lead">At launch the app is free and runs on ads only, the way Hongguo does. The goal is for <b>ad revenue to cover content and running costs every month</b> before we turn on paid tiers.</p>
+    <div class="label"><i class="ph ph-rocket-launch"></i>Launch plan · ₹40k start, ₹15k a month</div>
+    <p class="lead">We build it ourselves and pay only for tools. <b>Every rupee the platform earns goes back into more episodes.</b> No app at first: we post free on YouTube and Instagram, then move viewers to our own site once a series pulls.</p>
 
-    <div class="plan3">
-      <div><div class="k"><i class="ph ph-stack"></i>Launch library</div><div class="v">$160k</div><div class="d">10 series × 20 episodes = 200 episodes, 400 minutes (6.7 hours). Spread across the genres that top the charts. At $400 per finished minute.</div></div>
-      <div><div class="k"><i class="ph ph-calendar-dots"></i>Monthly slate</div><div class="v">$80k / mo</div><div class="d">3 new series pilots (20 episodes each), plus 40 episodes continuing the winners. 100 episodes, 200 minutes a month.</div></div>
-      <div><div class="k"><i class="ph ph-scissors"></i>Kill rule</div><div class="v">Top ⅓</div><div class="d">Only the top third of series by episode 1→20 completion get more episodes. The rest stop at 20, so we never pay for a full season of a flop.</div></div>
+    <div class="sub"><i class="ph ph-wrench"></i>Tool stack · about ₹7k a month</div>
+    <table>
+      <thead><tr><th>Tool</th><th>Plan</th><th class="num">Per month</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td class="seg-n"><i class="ph ph-video-camera"></i>Higgsfield</td><td>Plus · ~1,000 credits</td><td class="num">$49 · ₹4,600</td><td class="why">Video shots and character images</td></tr>
+        <tr><td class="seg-n"><i class="ph ph-waveform"></i>ElevenLabs</td><td>Starter · 30k credits</td><td class="num">$6 · ₹560</td><td class="why">Voices and dubbing, ~35 episodes of dialogue</td></tr>
+        <tr><td class="seg-n"><i class="ph ph-sparkle"></i>Claude Pro</td><td>Pro</td><td class="num">$20 · ₹1,900</td><td class="why">Scripts, cliffhangers, Claude Code for the site</td></tr>
+        <tr><td class="seg-n"><i class="ph ph-frame-corners"></i>HyperFrames</td><td>Open source</td><td class="num">₹0</td><td class="why">Title cards, captions, end screens</td></tr>
+        <tr><td class="seg-n"><i class="ph ph-scissors"></i>CapCut / DaVinci</td><td>Free</td><td class="num">₹0</td><td class="why">Editing, pacing, auto-captions</td></tr>
+        <tr class="total"><td>Total</td><td></td><td class="num">~₹7,100</td><td class="why" style="font-weight:400">The other ~₹8k buys extra generation credits</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Prices are from late-2026 roundups, and Higgsfield's vary by country. Expect ~18% GST on top. Week 1 test: make one episode and count the credits. If it costs over ₹1,500, use cheaper models for dialogue shots or switch to pay-per-use (Veo Lite ~$0.03–0.05/s).</p>
+
+    <div class="sub"><i class="ph ph-path"></i>Four phases</div>
+    <div class="pipe p4">
+      <div class="human"><span class="n"></span><b><i class="ph ph-flag"></i>Month 1 · ₹40k</b>~35 episodes: 3 pilot series × 10 episodes plus spares. Post as YouTube Shorts and Reels. English main, Hindi dub.</div>
+      <div><span class="n"></span><b><i class="ph ph-scissors"></i>Months 2–4 · ₹15k</b>~12 episodes a month, all on the series with the best views and completion. Kill the rest.</div>
+      <div><span class="n"></span><b><i class="ph ph-globe"></i>At ~1M views</b>Launch a simple website with free hosting. Episodes 1–10 stay free on YouTube, the rest live on our site.</div>
+      <div class="human"><span class="n"></span><b><i class="ph ph-handshake"></i>At 10k+ followers</b>Brand placements written into scenes at no extra production cost.</div>
     </div>
 
-    <div class="sub"><i class="ph ph-currency-dollar"></i>How ads pay it back</div>
+    <div class="sub"><i class="ph ph-currency-inr"></i>How it earns</div>
     <div class="plan3" style="margin-top:0">
-      <div><div class="k"><i class="ph ph-film-strip"></i>Between episodes</div><div class="v">1 ad / 2 eps</div><div class="d">One interstitial after every second episode, about one every 4 minutes. Never back-to-back with a cliffhanger.</div></div>
-      <div><div class="k"><i class="ph ph-lock-key-open"></i>Rewarded unlock</div><div class="v">$16–20</div><div class="d">Watch a 30-second ad to unlock the next batch. Rewarded video earns the highest rate: about $16–20 per 1,000 views in the US.</div></div>
-      <div><div class="k"><i class="ph ph-user"></i>Per daily viewer</div><div class="v">~$2 / mo</div><div class="d">30 minutes a day = 15 episodes = 7.5 ads. At 90% of ad slots filled and $10 per 1,000 ads (blended), that's about $0.07 a day.</div></div>
+      <div><div class="k"><i class="ph ph-lock-key-open"></i>Rewarded ads · main</div><div class="v">1 ad / 2 eps</div><div class="d">Watch a short ad to unlock the next episodes. Anyone can pay with their time, so it works before people trust us with money.</div></div>
+      <div><div class="k"><i class="ph ph-crown-simple"></i>Ad-free pass · later</div><div class="v">$2.99 / week</div><div class="d">For fans who don't want to wait. Sold on the website, so no 15–30% app store cut. ₹49/week for India.</div></div>
+      <div><div class="k"><i class="ph ph-megaphone"></i>Brand placements</div><div class="v">Upside</div><div class="d">Not counted in the calculator. Any brand deal goes straight to more episodes.</div></div>
     </div>
+    <p class="note">YouTube Shorts ad revenue is close to nothing (roughly $0.01–0.33 per 1,000 views), so YouTube is for reach, not income. US viewers earn about 15–50× more per view than Indian viewers.</p>
 
-    <div class="sub"><i class="ph ph-sliders-horizontal"></i>Break-even calculator · first 12 months</div>
+    <div class="sub"><i class="ph ph-sliders-horizontal"></i>Self-funding calculator · first 12 months</div>
     <div class="calc">
       <div class="ctrl">
-        <label><div class="lv">Revenue per 1,000 ads (blended)<b id="o-ecpm"></b></div><input id="i-ecpm" type="range" min="4" max="20" step="1" value="10"></label>
-        <label><div class="lv">Minutes watched / user / day<b id="o-min"></b></div><input id="i-min" type="range" min="10" max="60" step="5" value="30"></label>
-        <label><div class="lv">Cost per finished minute<b id="o-cpm"></b></div><input id="i-cpm" type="range" min="150" max="600" step="25" value="400"></label>
-        <label><div class="lv">Organic growth vs. base<b id="o-g"></b></div><input id="i-g" type="range" min="0.5" max="1.5" step="0.1" value="1"></label>
+        <label><div class="lv">Cost per 2-min episode<b id="o-cpe"></b></div><input id="i-cpe" type="range" min="500" max="2500" step="100" value="1000"></label>
+        <label><div class="lv">Ad revenue per 1,000 (web)<b id="o-ecpm"></b></div><input id="i-ecpm" type="range" min="1" max="15" step="1" value="6"></label>
+        <label><div class="lv">Minutes watched / viewer / day<b id="o-min"></b></div><input id="i-min" type="range" min="10" max="60" step="5" value="30"></label>
+        <label><div class="lv">Viewers buying ad-free pass<b id="o-sub"></b></div><input id="i-sub" type="range" min="0" max="5" step="0.5" value="1"></label>
+        <label><div class="lv">Site growth vs. base<b id="o-g"></b></div><input id="i-g" type="range" min="0.3" max="2" step="0.1" value="1"></label>
       </div>
       <div>
         <div class="kpis">
-          <div><span>Cash needed (peak)</span><b id="k-peak"></b></div>
-          <div><span>Monthly net positive</span><b id="k-pos"></b></div>
-          <div><span>All money recovered</span><b id="k-pay"></b></div>
-          <div><span>Break-even daily users</span><b id="k-be"></b></div>
-          <div><span>Monthly costs</span><b id="k-burn"></b></div>
-          <div><span>Month-12 net</span><b id="k-m12"></b></div>
+          <div><span>Episodes at launch</span><b id="k-launch"></b></div>
+          <div><span>Break-even site viewers / day</span><b id="k-be"></b></div>
+          <div><span>You stop paying from</span><b id="k-self"></b></div>
+          <div><span>Your money in until then</span><b id="k-in"></b></div>
+          <div><span>Episodes made in 12 months</span><b id="k-eps"></b></div>
+          <div><span>Month-12 earnings</span><b id="k-m12"></b></div>
         </div>
-        <div class="cashchart"><svg id="cash" viewBox="0 0 720 230" role="img" aria-label="Monthly net and cumulative cash"></svg></div>
-        <div class="legend"><span><em style="background:var(--s1)"></em>Monthly net</span><span><em style="background:var(--neg)"></em>Monthly loss</span><span><em style="background:var(--accent)"></em>Cumulative cash, incl. launch</span></div>
+        <div class="cashchart"><svg id="cash" viewBox="0 0 720 230" role="img" aria-label="Monthly earnings against the ₹15k budget"></svg></div>
+        <div class="legend"><span><em style="background:var(--s1)"></em>Monthly earnings</span><span><em style="background:var(--accent)"></em>₹15k monthly budget</span></div>
       </div>
     </div>
-    <p class="note">Base daily users (organic): 5k, 12k, 22k, 35k, 48k, 60k, 72k, 84k, 95k, 105k, 115k and 125k over months 1–12. Monthly costs = the content slate + $10k for ops and tools + about $0.10 per daily user for streaming. No paid ads, no salaries. US ad rates are third-party estimates. Every number here is an assumption you can change.</p>
+    <p class="note">Base daily viewers on our own site (it opens in month 4): 50, 120, 220, 350, 500, 700, 900, 1,150 and 1,400 over months 4–12. Tools (ElevenLabs + Claude, ~₹2.5k with GST) come out of the ₹15k first, and the rest goes to episodes. Earnings are reinvested the following month. $1 ≈ ₹94. Streaming at about ₹2 per viewer a month. Every number is an assumption you can change.</p>
   </section>
 
   <section>
@@ -557,6 +576,9 @@
       <li><a href="https://www.caixinglobal.com/2025-08-29/chinese-micro-drama-apps-expand-overseas-but-fierce-competition-hits-profits-102356501.html">Caixin: overseas apps and profits</a> (DramaWave margin, COL loss)</li>
       <li><a href="https://www.advanced-television.com/?p=295969">Advanced Television: NetShort #2</a> (Oct 2026)</li>
       <li><a href="https://www.ai-market-watch.com/company/col-group-chinese-online">COL Group profile</a> (2025 revenue, ReelShort stake)</li>
+      <li><a href="https://higgsfield.ai/blog/higgsfield-pricing-explained">Higgsfield pricing</a>, <a href="https://dev.to/techsifted/elevenlabs-pricing-2026-plans-credits-and-api-costs-explained-1549">ElevenLabs pricing</a>, <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a></li>
+      <li><a href="https://invideo.io/blog/ai-video-model-pricing">invideo: AI video model pricing</a> (per-second rates)</li>
+      <li><a href="https://air.io/en/monetization/what-rpm-can-you-expect-from-shorts-in-2026">AIR Media-Tech: Shorts RPM by country</a></li>
       <li><a href="https://apps.apple.com/us/app/reelshort-stream-drama-tv/id1636235979">App Store listings</a> (screenshots, ratings)</li>
       <li><a href="https://revenueflex.com/blog/app-ad-revenue-benchmarks-2026">RevenueFlex: app ad revenue benchmarks 2026</a> (US rewarded ~$16–20 per 1,000)</li>
       <li><a href="https://senalnews.com/en/data/short-drama-drives-global-non-gaming-app-market">Mintegral via Señal News</a> (57.6% of drama apps are hybrid, 39.9% ads-only)</li>
@@ -591,33 +613,40 @@
 </script>
 <script>
   (function(){
-    const base=[5,12,22,35,48,60,72,84,95,105,115,125].map(k=>k*1000);
+    const FX=94, base=[0,0,0,50,120,220,350,500,700,900,1150,1400], TOOLS=2500, BUDGET=15000, START=40000;
     const $=id=>document.getElementById(id);
-    const money=v=>{const a=Math.abs(v),sg=v<0?'−':'';return a>=1e6?sg+'$'+(a/1e6).toFixed(2)+'M':sg+'$'+Math.round(a/1e3)+'k'};
+    const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+    const short=v=>v>=100000?'₹'+(v/100000).toFixed(2)+'L':v>=1000?'₹'+(v/1000).toFixed(1)+'k':'₹'+Math.round(v);
     function run(){
-      const ecpm=+$('i-ecpm').value, mins=+$('i-min').value, cpm=+$('i-cpm').value, g=+$('i-g').value;
-      $('o-ecpm').textContent='$'+ecpm; $('o-min').textContent=mins+' min'; $('o-cpm').textContent='$'+cpm; $('o-g').textContent=g.toFixed(1)+'×';
-      const perDAU=(mins/4)*0.9*ecpm/1000*30 - 0.10;
-      const fixed=200*cpm+10000, launch=400*cpm;
-      let cum=-launch, peak=cum, pos=null, pay=null; const net=[], cums=[];
-      base.forEach((d,i)=>{const n=d*g*perDAU-fixed; net.push(n); cum+=n; cums.push(cum); if(cum<peak)peak=cum; if(pos===null&&n>0)pos=i+1; if(pay===null&&cum>=0)pay=i+1;});
-      $('k-peak').textContent=money(-peak);
-      $('k-pos').textContent=pos?'Month '+pos:'After 12';
-      $('k-pay').textContent=pay?'Month '+pay:'After 12';
-      $('k-be').textContent=perDAU>0?Math.round(fixed/perDAU/1000)+'k':'—';
-      $('k-burn').textContent=money(fixed);
-      $('k-m12').textContent=money(net[11]);
-      // chart
-      const W=720,H=230,top=12,bot=24,left=0,bw=36,gap=(W-12*bw)/12;
-      const all=net.concat(cums,[-launch,0]); const mx=Math.max(...all), mn=Math.min(...all);
-      const y=v=>top+(mx-v)/(mx-mn)*(H-top-bot);
+      const cpe=+$('i-cpe').value, ecpm=+$('i-ecpm').value, mins=+$('i-min').value, sub=+$('i-sub').value/100, g=+$('i-g').value;
+      $('o-cpe').textContent=inr(cpe); $('o-ecpm').textContent='$'+ecpm; $('o-min').textContent=mins+' min'; $('o-sub').textContent=sub*100+'%'; $('o-g').textContent=g.toFixed(1)+'×';
+      const perDAU=((mins/4)*0.9*ecpm/1000*30 + sub*2.99*4.3)*FX - 2;
+      const earn=base.map(d=>Math.round(d*g)*perDAU);
+      const launchEps=Math.floor((START-TOOLS)/cpe);
+      let eps=launchEps, self=null, money=START;
+      for(let i=1;i<12;i++){
+        const covered=earn[i-1]>=BUDGET;
+        if(self===null&&covered) self=i+1;
+        const own=(self===null)?BUDGET:0;
+        if(self===null) money+=BUDGET;
+        eps+=Math.floor((own+earn[i-1]-TOOLS)/cpe);
+      }
+      if(self===null&&earn[11]>=BUDGET) self=13;
+      $('k-launch').textContent=launchEps;
+      $('k-be').textContent=perDAU>0?Math.ceil(BUDGET/perDAU).toLocaleString('en-IN'):'—';
+      $('k-self').textContent=self?(self<=12?'Month '+self:'Month 13'):'After 12';
+      $('k-in').textContent=short(money);
+      $('k-eps').textContent=eps;
+      $('k-m12').textContent=short(earn[11]);
+      const W=720,H=230,top=14,bot=24,bw=36,gap=(W-12*bw)/12;
+      const mx=Math.max(BUDGET*1.4,...earn);
+      const y=v=>top+(mx-v)/mx*(H-top-bot);
       let svg=`<line class="zero" x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}"/>`;
-      net.forEach((n,i)=>{const x=gap/2+i*(bw+gap); const y0=y(0), y1=y(n); svg+=`<rect class="${n>=0?'pos':'negb'}" x="${x}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}"/><text x="${x+bw/2}" y="${H-6}" text-anchor="middle">M${i+1}</text>`;});
-      const pts=cums.map((c,i)=>`${gap/2+i*(bw+gap)+bw/2},${y(c)}`).join(' ');
-      svg+=`<polyline class="cum" points="${pts}"/>`+cums.map((c,i)=>`<circle class="cumdot" r="3" cx="${gap/2+i*(bw+gap)+bw/2}" cy="${y(c)}"/>`).join('');
+      earn.forEach((e,i)=>{const x=gap/2+i*(bw+gap); svg+=`<rect class="pos" x="${x}" y="${y(e)}" width="${bw}" height="${Math.max(e>0?1:0,y(0)-y(e))}"/><text x="${x+bw/2}" y="${H-6}" text-anchor="middle">M${i+1}</text>`;});
+      svg+=`<line x1="0" x2="${W}" y1="${y(BUDGET)}" y2="${y(BUDGET)}" style="stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4"/><text x="${W-4}" y="${y(BUDGET)-6}" text-anchor="end" style="fill:var(--accent)">₹15k</text>`;
       $('cash').innerHTML=svg;
     }
-    ['i-ecpm','i-min','i-cpm','i-g'].forEach(id=>$(id).addEventListener('input',run));
+    ['i-cpe','i-ecpm','i-min','i-sub','i-g'].forEach(id=>$(id).addEventListener('input',run));
     run();
   })();
 </script>
